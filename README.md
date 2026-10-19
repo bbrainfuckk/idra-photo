@@ -1,10 +1,18 @@
 # Idra Photo
 
-**Your AI generates. Idra manages the batch.**
+**One entry point for art direction, image production and visual critique.**
 
-Drag a photo into Codex, type one prompt, say how many images you want. Codex makes every image with its own built-in image tool. Idra hands Codex one job at a time, saves each finished image into a numbered folder, and remembers where the batch stopped so you can pick it up later.
+Start with **`idra-photo`**. Give it a reference or a short brief; it prepares the job, brings in the relevant direction and critique, saves the images, and remembers where the batch stopped.
 
-**New: a portable skill + MCP for Codex and Claude Code.** Start with “Use Idra Photo: make 2 skincare photos.” The skill expands the short request into a design brief, explains its assumptions, and checks both the requested content and visual consistency. Claude needs a connected image-generation tool; Idra does not give Claude a built-in photo model. See [Claude setup](docs/claude.md) and [real results with rejected attempts](docs/results/README.md).
+| Module | Its job | Availability |
+|---|---|---|
+| **[idra-photo](skills/idra-photo/SKILL.md)** | The production entry point: brief, reference roles, finite image jobs, saved outputs, consistency and continuation. | Included skill + local MCP. |
+| **[idra-taste](https://github.com/bbrainfuckk/idra-taste)** | Art direction: connect the subject to a visual language, medium, movement, palette, type and composition. | Separate skill; Photo reads it when installed and the direction needs choosing. |
+| **[idra-anti](skills/idra-photo/references/idra-anti.md)** | Visual critique: check hierarchy, identity and purposeful minute details, including construction, attachments, material behavior, spacing and relationships. | Bundled critique module; used before the creative prompt and when reviewing the result. |
+
+**The workflow:** invoke `idra-photo` → apply `idra-taste` where needed and available → generate with the host's image tool → inspect with `idra-anti` → correct visible failures and deliver. You do not need three separate prompts. Accepted camera, cast, symbols and proportions remain constraints throughout.
+
+The portable skill + MCP works with Codex and Claude Code. Start with “Use Idra Photo: make 2 skincare photos.” Codex supplies its built-in image tool; Claude needs a connected image-generation tool. Idra coordinates and reviews the work. See [Claude setup](docs/claude.md) and [real results with rejected attempts](docs/results/README.md).
 
 ## Watch the trailer
 
@@ -27,6 +35,18 @@ Drag a photo into Codex, type one prompt, say how many images you want. Codex ma
 <img src="docs/results/low-tide-radio/cover.png" width="420" alt="Low Tide Radio cover with blue serif type and nine tidal bands on mint stock">
 
 [Cover, source, and design notes](docs/results/low-tide-radio/README.md). This cover was drawn in HTML/SVG through `idra-taste`, with a two-ink Risograph treatment; it is not an image-generation result.
+
+**Claude Code + idra-taste gallery** — four existing design examples, drawn in code and rendered to images.
+
+| Biyahe — jeepney signboard centrefold | Low Tide Radio — Riso sleeve |
+|---|---|
+| ![Biyahe: blue centrefold with painted route-board lettering](docs/results/claude-gallery/biyahe.jpg) | ![Claude Code Low Tide Radio sleeve with orange and blue tidal-flat halftones and an FM dial](docs/results/claude-gallery/low-tide-radio.jpg) |
+
+| Compline — four-shade pixel cover | Night Market of Small Lights — poster |
+|---|---|
+| ![Compline: moonlit chapel in four-shade pixel art](docs/results/claude-gallery/compline.png) | ![Night Market of Small Lights: pink lantern, yellow rays and vertical Japanese lettering](docs/results/claude-gallery/night-market.jpg) |
+
+[Claude gallery, source attribution and file hashes](docs/results/claude-gallery/README.md). These are imported `idra-taste` design examples; their source records describe Claude Code rendering code with `shot.mjs`. They are separate from the IDRA Photo queue tests below.
 
 **Product photos** — “Make 2 square skincare product photos.”
 

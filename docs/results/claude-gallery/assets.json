@@ -1,0 +1,48 @@
+{
+  "imported": "2026-10-19",
+  "source_repository": "https://github.com/bbrainfuckk/idra-taste",
+  "source_gallery_commit": "2b9b42e73a9b773dbb1bb845246ad3585f47350c",
+  "source_attribution": "Claude Code with idra-taste; code-drawn designs rendered with shot.mjs, as recorded in the source README",
+  "images": [
+    {
+      "title": "Biyahe",
+      "file": "biyahe.jpg",
+      "source_file": "media/biyahe.jpg",
+      "width": 1700,
+      "height": 1100,
+      "mode": "RGB",
+      "bytes": 339121,
+      "sha256": "04cb300051c231fc872c21a20f17ab487d355c5508320e7c997212ec3670c3c5"
+    },
+    {
+      "title": "Low Tide Radio",
+      "file": "low-tide-radio.jpg",
+      "source_file": "media/low-tide-radio.jpg",
+      "width": 1200,
+      "height": 1200,
+      "mode": "RGB",
+      "bytes": 744960,
+      "sha256": "edc708616f7d296a0405e995deaa350c478519271ceed674776d89e03bf0b30b"
+    },
+    {
+      "title": "Compline",
+      "file": "compline.png",
+      "source_file": "media/compline.png",
+      "width": 1500,
+      "height": 1500,
+      "mode": "RGB",
+      "bytes": 13912,
+      "sha256": "4bb7757434536d6130bbfee2404ecf25a653afb6ddbec694141f6d576e5ab24a"
+    },
+    {
+      "title": "Night Market of Small Lights",
+      "file": "night-market.jpg",
+      "source_file": "media/night-market.jpg",
+      "width": 900,
+      "height": 1200,
+      "mode": "RGB",
+      "bytes": 377852,
+      "sha256": "28803a547c362d7b0a336998734cf5ac8f298210e4825db037b7d5d2ef39d30b"
+    }
+  ]
+}

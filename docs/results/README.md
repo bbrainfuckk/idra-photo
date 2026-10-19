@@ -6,6 +6,7 @@ Additional work from **2026-10-19**:
 
 - [Crown kingdom: both user uploads and the final approved rework](crown-kingdom/README.md). Actual editing prompts and retrospective visual notes show the correction of repeated construction and character proportions. These edits used the earlier queue workflow; they are not evidence of the newer strict contract enforcement.
 - [Low Tide Radio: 1500 × 1500 IDRA cover](low-tide-radio/README.md). A code-drawn HTML/SVG cover directed with `idra-taste`, not an image-generation test.
+- [Claude Code gallery](claude-gallery/README.md): Biyahe, Low Tide Radio, Compline and Night Market of Small Lights, imported unchanged from the `idra-taste` gallery with source attribution and file hashes.
 
 ## Product photos
 
