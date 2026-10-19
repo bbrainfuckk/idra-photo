@@ -4,6 +4,8 @@ dist/
 .idra/
 outputs/
 references/
+!skills/idra-photo/references/
+!skills/idra-photo/references/**
 examples/workspace/.idra/
 examples/workspace/outputs/
 examples/workspace/references/*

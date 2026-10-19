@@ -301,7 +301,7 @@ export function tomlServerBlock(name: string, spec: { command: string; args: str
   ].join('\n');
 }
 
-function writeConfigWithBackup(file: string, next: string): string | null {
+function writeConfigWithBackup(file: string, next: string | Uint8Array): string | null {
   let backup: string | null = null;
   if (fs.existsSync(file)) {
     backup = `${file}.bak-idra-${new Date().toISOString().replace(/[:.]/g, '-')}`;
@@ -322,10 +322,12 @@ function installSkill(destination: string): void {
     if (fs.existsSync(path.join(candidate, 'SKILL.md'))) { source = candidate; break; }
   }
   if (!source) throw new Error('skills/idra-photo is missing; install from the complete clone or package');
-  for (const relative of ['SKILL.md', 'agents/openai.yaml']) {
-    const content = fs.readFileSync(path.join(source, relative), 'utf8');
+  for (const relative of fs.readdirSync(source, { recursive: true, encoding: 'utf8' })) {
+    const original = path.join(source, relative);
+    if (!fs.statSync(original).isFile()) continue;
+    const content = fs.readFileSync(original);
     const file = path.join(destination, relative);
-    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content) writeConfigWithBackup(file, content);
+    if (!fs.existsSync(file) || !fs.readFileSync(file).equals(content)) writeConfigWithBackup(file, content);
   }
 }
 

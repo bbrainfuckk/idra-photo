@@ -1,0 +1,14 @@
+Local correction to IMAGE 1 only. Preserve its newly individualized bridge citizens, six civic satellite buildings, orchard trees, all seven foreground figures, exact camera/layout, main gateway, and painted green-night finish.
+IMAGE 2 is ONLY the design reference for the original luminous crown ABOVE the main gate. Do not copy its generic satellite towers, crowd or old trees back.
+In image 1 the new cedar was wrongly placed on the gateway roof, covering the original glowing crown. REMOVE that rooftop cedar completely. RESTORE the large, unmistakable luminous stepped three-point crown above the gate using image 2's crown construction and proportions. Preserve the original vertical green beams behind it and the main crown symbol inside the door. This elevated crown, not a tree, is the kingdom's landmark.
+Replant one SMALL wind-bent cedar on the actual forecourt terrace to the LEFT of the doorway: visible short trunk, lateral tiered branches, roots in a soil bed at the walking-surface level. It must stay below the height of the gateway roof, leave the luminous crown unobstructed and not grow out of masonry.
+Everything else in image 1 stays unchanged. Keep the bell tower, observatory, cistern, gabled library, orchard bastion, signal keep and their new identities. No additional people, islands, structures, text or new lighting effects.
+
+COMPOSITION (strict): keep the placement, framing, crop, and camera angle unchanged. Preserve image 1 exactly except restore original luminous rooftop crown and move cedar onto the left forecourt soil bed..
+STYLE (strict): match the look exactly: color palette and grading, lighting quality, texture and brushwork or grain, mood, and finish. Keep that look identical across the whole set; the subject, pose, and framing come from this prompt. Image 1's current painted green night and subdued detail, same palette, illumination and medium..
+AVOID: reverting civic satellite identities; altering seven foreground figures; tree on rooftop; blocked crown; new camera; new text.
+
+Reference "Image 1: target; preserve all new civic and planting identities": the image to edit; keep everything not mentioned unchanged.
+Reference "Image 2: only the original luminous crown above the gate": the design to adapt. Keep its theme, costume, colors, motifs, and background color so the two read as a matching pair; change only what this prompt asks.
+
+Target aspect ratio 16:9.

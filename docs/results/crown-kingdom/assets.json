@@ -1,0 +1,35 @@
+{
+  "published": "2026-10-19",
+  "images": [
+    {
+      "file": "first-upload.jpg",
+      "source_file": "403d648b-acb9-4b24-a851-02e7a27ca11f.jpg",
+      "role": "first user upload",
+      "width": 1424,
+      "height": 800,
+      "mode": "RGB",
+      "bytes": 208940,
+      "sha256": "f46817365889197b66069e978a81443f4296f016503790bf8860480830412729"
+    },
+    {
+      "file": "second-upload.jpg",
+      "source_file": "ChatGPT Image Oct 19, 2026, 07_13_19 PM.jpg",
+      "role": "second user upload; same bytes as first",
+      "width": 1424,
+      "height": 800,
+      "mode": "RGB",
+      "bytes": 208940,
+      "sha256": "f46817365889197b66069e978a81443f4296f016503790bf8860480830412729"
+    },
+    {
+      "file": "final.png",
+      "source_file": "crown-kingdom-identities-v3.png",
+      "role": "final user-approved rework; Codex image_gen",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "bytes": 2349969,
+      "sha256": "9707d52dbbe5f91ef515ac3ef885ec7df60fed78a20b9ae2bf48d5c9baae00fd"
+    }
+  ]
+}

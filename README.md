@@ -12,7 +12,21 @@ Drag a photo into Codex, type one prompt, say how many images you want. Codex ma
 
 [Watch or download the trailer](https://github.com/bbrainfuckk/idra-photo/raw/refs/heads/main/docs/trailer/idra-photo-trailer.mp4) · [Scene, credits, and render details](docs/trailer/README.md)
 
-## Real generated examples
+## Visual examples
+
+**Crown kingdom rework** — retain the angle and scene identity; make the supporting forms and small details specific to their function and construction.
+
+| First uploaded reference | Final approved rework |
+|---|---|
+| ![Original green floating kingdom with repeated distant figures and spire islands](docs/results/crown-kingdom/first-upload.jpg) | ![Reworked kingdom with distinct bridge citizens, civic buildings and purposeful planting](docs/results/crown-kingdom/final.png) |
+
+[Both original uploads, actual correction prompts, and design notes](docs/results/crown-kingdom/README.md). The two uploaded JPEGs contain identical bytes; both are preserved. The accepted image retains simplified distant detail. The lesson is coherent individuality at the scale that reads, not an assertion that every feature is perfect.
+
+**Low Tide Radio** — a 1500 × 1500 cover for nine coastal instrumentals by IDRA.
+
+<img src="docs/results/low-tide-radio/cover.png" width="420" alt="Low Tide Radio cover with blue serif type and nine tidal bands on mint stock">
+
+[Cover, source, and design notes](docs/results/low-tide-radio/README.md). This cover was drawn in HTML/SVG through `idra-taste`, with a two-ink Risograph treatment; it is not an image-generation result.
 
 **Product photos** — “Make 2 square skincare product photos.”
 
@@ -26,7 +40,7 @@ Drag a photo into Codex, type one prompt, say how many images you want. Codex ma
 |---|---|
 | ![Blue and white analytics dashboard](docs/results/ui/1.png) | ![Matching blue and white account settings screen](docs/results/ui/2.png) |
 
-These are real generated examples reviewed through the queue by a manual Codex host. They demonstrate the short-brief and correction workflow; they are not an autonomous Claude image benchmark.
+The product and UI sets are real generated examples reviewed through the queue by a manual Codex host. They demonstrate the short-brief and correction workflow; they are not an autonomous Claude image benchmark.
 
 - Idra itself needs no image API key or extra image service. Claude's connected generator may have its own setup and costs.
 - Everything Idra stores stays on your computer.
@@ -68,6 +82,8 @@ After the restart I will use it by dragging in a photo and saying:
 That is all. No `npm install`: the server ships prebuilt as one file, `idra-photo.mjs`.
 
 The Codex installer also installs `skills/idra-photo` into your configured Codex skill folder. For Claude Code, from this checkout run `node idra-photo.mjs install-claude --project "/absolute/path/to/your/design-folder"`; then open Claude Code in that folder. It installs the portable skill and adds the local MCP while keeping other server entries. [Full Claude instructions](docs/claude.md).
+
+The skill includes an [IDRA Anti critique module](skills/idra-photo/references/idra-anti.md), covering purposeful minute details, construction, material, relationships and preserved identity. Supporting resources are installed with the skill. If the separate `idra-taste` skill is available, Idra Photo also reads it when art direction needs choosing; it is optional and is not bundled here. Users still invoke only `idra-photo`.
 
 Claude Code also supports installing the bundled plugin:
 

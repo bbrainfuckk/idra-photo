@@ -42394,10 +42394,12 @@ function installSkill(destination) {
     }
   }
   if (!source) throw new Error("skills/idra-photo is missing; install from the complete clone or package");
-  for (const relative of ["SKILL.md", "agents/openai.yaml"]) {
-    const content = fs11.readFileSync(path10.join(source, relative), "utf8");
+  for (const relative of fs11.readdirSync(source, { recursive: true, encoding: "utf8" })) {
+    const original = path10.join(source, relative);
+    if (!fs11.statSync(original).isFile()) continue;
+    const content = fs11.readFileSync(original);
     const file2 = path10.join(destination, relative);
-    if (!fs11.existsSync(file2) || fs11.readFileSync(file2, "utf8") !== content) writeConfigWithBackup(file2, content);
+    if (!fs11.existsSync(file2) || !fs11.readFileSync(file2).equals(content)) writeConfigWithBackup(file2, content);
   }
 }
 function installClaude(v) {

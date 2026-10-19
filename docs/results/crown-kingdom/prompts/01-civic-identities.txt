@@ -1,0 +1,20 @@
+Edit ONLY far bridge walkers, satellite buildings and castle planting. Keep camera/crop, night, main fortress/gate, bridge, island positions, left tree/banner and seven foreground figures unchanged.
+Nearer bridge: about 12 separated people, irregular groups. Bell-mender with tool roll; map courier/flat case; broad merchant/frame bundle; parent holding child's hand; two gardeners/basket and pruning tool; cane-user with companion; two wardens of different builds; hooded pilgrim/round pack. Distinct shoulders, headwear, loads, stride and gesture. Moss, grey-green, charcoal, ochre clothes. Farther walkers simplify into varied silhouettes with gaps, never cloned pawns. No tiny invented faces.
+BIG satellite silhouettes:
+Upper-left near tree: BELL KEEP, square open belfry and exposed bell.
+Highest center-left: STAR WATCH, circular open observatory on stepped tower.
+Large mid-left: CISTERN WARD, broad stepped tanks and squat buttresses.
+Foreground just right of bridge: HANGING LIBRARY, long gabled archive, arched side gallery.
+Large lower-right: GARDEN BASTION, defensive orchard terraces, one corner lookout.
+High far-right: SIGNAL KEEP, single split-top tower, open beacon cage.
+Other tiny islands: low guardhouses or broken walls, no repeated spire clusters. Same masonry family/crown realm.
+TREES: replace generic spikes with purposeful planting. Main forecourt has one old wind-bent cedar: visible trunk, tiered horizontal limbs. Narrow irregular cypresses line walls. Garden Bastion has crooked orchard trees of different ages. Roots sit in actual soil beds/courtyards. Draw branch forks and canopy gaps; no broccoli balls, tree stamps or leaves fused into stone. Keep original green night and subdued directional light.
+Preserve current painted handling. No new islands, words, extra neon or new focal lights.
+
+COMPOSITION (strict): keep the placement, framing, crop, and camera angle unchanged. Keep camera, framing, island positions/footprints, main fortress architecture/gate and bridge. Protect foreground seven and left framing tree/banner. Only far walkers, satellite buildings and trees on main/satellite castle grounds may change..
+STYLE (high): follow the look closely: palette, lighting, and mood. Current opaque painted fantasy illustration, dark blue-green night, forest stone, olive reflections and pale yellow-green gate. Subdued distance and purposeful silhouettes..
+AVOID: cloned crowd; identical spire islands; stamped cone trees; new viewpoint; changed foreground seven; new labels; new islands; new bright focal lights.
+
+Reference "Edit distant people, satellite buildings and castle planting": the image to edit; keep everything not mentioned unchanged.
+
+Target aspect ratio 16:9.

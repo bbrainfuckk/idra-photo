@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Tide Radio — IDRA</title>
+<style>
+/*
+  LOW TIDE RADIO / 1500 × 1500 / IDRA
+  Medium: two-pass Risograph on mint uncoated stock. Movement: independent Riso zines.
+  Inks: Sea Foam #62c2b1, Medium Blue #3255a4; paper: mint #cde8d6.
+  Young Serif: broad, unhurried forms for the coastal instrumental title.
+  Fragment Mono: radio-equipment lettering for the artist and factual credit.
+  Marks: seed 29; ink grain 0.045, density 0.035, edge spread 1.3 px;
+  whole blue pass drifts +2,-1 px; faint paper fibre 0.035. No age distress.
+  Rule break: the tidal drawing runs beyond the right and lower trim;
+  all type remains on the 82 px left datum (title optically overshoots).
+*/
+:root {
+  --w:1500px; --h:1500px;
+  --paper:#cde8d6;
+  --ink-foam:#62c2b1;
+  --ink-blue:#3255a4;
+}
+@font-face {font-family:Young;src:url('fonts/YoungSerif-Regular.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face {font-family:Fragment;src:url('fonts/FragmentMono-Regular.ttf') format('truetype');font-weight:400;font-display:block}
+@page {size:5in 5in;margin:0}
+html,body {margin:0;background:var(--paper)}
+body {width:var(--w);height:var(--h)}
+.sheet {position:relative;width:var(--w);height:var(--h);overflow:hidden;isolation:isolate;background:var(--paper)}
+.ink {position:absolute;inset:0}
+.foam {color:var(--ink-foam)}
+.blue {color:var(--ink-blue)}
+svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.artist {position:absolute;left:82px;top:70px;margin:0;font:38px/1 Fragment,monospace;letter-spacing:1px}
+h1 {position:absolute;left:73px;top:175px;margin:0;font:208px/.99 Young,serif;font-kerning:normal;letter-spacing:-10px;font-weight:400}
+h1 span {display:block}
+.credit {position:absolute;left:82px;top:1025px;margin:0;font:25px/1.45 Fragment,monospace;letter-spacing:-.7px}
+.rough {filter:url(#ip-rough)}
+html.gray .sheet {filter:grayscale(1)}
+html.master .sheet {background:#fff!important;background-image:none!important}
+html.master .ink {display:none;color:#000;mix-blend-mode:normal!important}
+html.master-foam .foam,html.master-blue .blue {display:block}
+@media print {body {width:5in;height:5in}.sheet {transform:scale(.32);transform-origin:top left}}
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet" aria-label="Low Tide Radio, nine coastal instrumental tracks by IDRA. Nine flowing tidal bands are printed in blue and sea foam on mint paper.">
+  <div class="ink foam" id="ink-foam" aria-hidden="true">
+    <svg viewBox="0 0 1500 1500">
+      <path class="rough" fill="currentColor" d="M1580 443 C1381 467 1289 550 1204 620 C1100 705 1021 736 920 742 C803 749 711 745 635 815 C536 905 548 1003 460 1068 C383 1128 271 1137 217 1202 C141 1295 193 1401 -80 1450 L-80 1580 L1580 1580 Z"/>
+    </svg>
+  </div>
+  <div class="ink blue" id="ink-blue">
+    <p class="artist">IDRA</p>
+    <h1><span>Low Tide</span><span>Radio</span></h1>
+    <svg viewBox="0 0 1500 1500" aria-hidden="true">
+      <g id="tidal-bands" class="rough" fill="none" stroke="currentColor" stroke-linecap="round"></g>
+    </svg>
+    <p class="credit">Nine coastal<br>instrumentals</p>
+  </div>
+</main>
+<script src="print.js"></script>
+<script>
+const hash=location.hash.slice(1);
+document.documentElement.classList.toggle('gray',hash==='gray');
+if(hash.startsWith('master-'))document.documentElement.classList.add('master',hash);
+IdraPrint.install({seed:29,grain:.045,density:.035,rough:1.3});
+IdraPrint.paper(document.getElementById('sheet'),getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),{fibre:.035});
+IdraPrint.layer(document.getElementById('ink-foam'),{offset:[0,0]});
+IdraPrint.layer(document.getElementById('ink-blue'),{offset:[2,-1]});
+
+// Nine independently shaped channels: one for each instrumental. Their bends
+// echo exposed sand ridges; their long parallel runs recall recorded grooves.
+const curves=[
+ ['M1580 537 C1380 529 1315 657 1200 713 C1091 767 1032 791 917 793 C804 795 737 802 679 857 C611 922 603 1033 517 1100 C428 1170 323 1165 285 1259 C243 1362 203 1451 100 1538',22],
+ ['M1580 615 C1400 596 1355 729 1230 779 C1128 820 1044 848 943 848 C840 849 775 853 732 906 C678 972 661 1070 571 1138 C497 1192 396 1210 359 1296 C313 1399 282 1460 214 1538',24],
+ ['M1580 700 C1431 667 1392 798 1266 846 C1159 888 1086 901 978 904 C891 907 832 922 790 972 C734 1039 712 1123 634 1186 C566 1241 472 1251 434 1342 C396 1430 366 1479 334 1538',26],
+ ['M1580 782 C1457 752 1439 859 1308 905 C1198 944 1119 954 1027 970 C935 986 886 1000 846 1055 C803 1114 781 1183 706 1239 C646 1284 557 1311 526 1381 C495 1451 472 1499 457 1538',29],
+ ['M1580 866 C1475 838 1461 929 1355 973 C1256 1014 1158 1021 1069 1043 C991 1063 947 1081 910 1130 C869 1187 854 1239 781 1291 C718 1336 649 1352 617 1422 C591 1475 574 1508 569 1538',32],
+ ['M1580 957 C1497 930 1487 1004 1396 1046 C1307 1087 1223 1102 1146 1121 C1071 1140 1019 1159 978 1208 C938 1255 916 1314 858 1347 C804 1380 746 1400 718 1455 C695 1500 684 1519 681 1538',35],
+ ['M1580 1047 C1510 1030 1503 1092 1439 1123 C1365 1159 1286 1177 1225 1193 C1162 1210 1110 1238 1070 1284 C1028 1333 999 1372 942 1403 C899 1427 854 1451 828 1490 C812 1515 804 1528 802 1538',38],
+ ['M1580 1142 C1519 1125 1523 1178 1477 1203 C1419 1235 1360 1242 1306 1265 C1242 1291 1205 1324 1166 1365 C1130 1404 1091 1438 1048 1461 C1001 1487 972 1515 959 1538',41],
+ ['M1580 1240 C1537 1227 1542 1274 1506 1291 C1457 1315 1426 1330 1382 1354 C1322 1388 1291 1424 1256 1459 C1222 1491 1191 1516 1154 1538',44]
+];
+document.getElementById('tidal-bands').innerHTML=curves.map(([d,w])=>`<path d="${d}" stroke-width="${w}"/>`).join('');
+console.assert(curves.length===9,'The record contains nine instrumentals.');
+IdraPrint.ready();
+</script>
+</body>
+</html>

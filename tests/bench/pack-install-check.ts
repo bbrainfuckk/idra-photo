@@ -25,7 +25,7 @@ type PackInfo = { filename: string; files: { path: string }[] };
 const info = (Array.isArray(parsed) ? parsed[0] : Object.values(parsed as Record<string, PackInfo>)[0]) as PackInfo;
 const tarball = path.join(tmp, info.filename);
 const packed = info.files.map((f) => f.path.replace(/\\/g, '/'));
-const required = ['dist/src/cli.js', 'dist/src/main.js', 'dist/src/server.js', 'idra-photo.mjs', 'README.md', 'LICENSE', 'design-library/sources.json', 'examples/consistency/product-photo.json', 'skills/idra-photo/SKILL.md', 'skills/idra-photo/agents/openai.yaml', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'docs/results/README.md'];
+const required = ['dist/src/cli.js', 'dist/src/main.js', 'dist/src/server.js', 'idra-photo.mjs', 'README.md', 'LICENSE', 'design-library/sources.json', 'examples/consistency/product-photo.json', 'skills/idra-photo/SKILL.md', 'skills/idra-photo/agents/openai.yaml', 'skills/idra-photo/references/idra-anti.md', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'docs/results/README.md', 'docs/results/crown-kingdom/first-upload.jpg', 'docs/results/crown-kingdom/second-upload.jpg', 'docs/results/crown-kingdom/final.png', 'docs/results/low-tide-radio/cover.png'];
 const missing = required.filter((f) => !packed.includes(f));
 const leaked = packed.filter((f) => /^(dist\/tests|tests|src)\/|\.idra|outputs\/|\.sqlite$|\.env/.test(f));
 if (missing.length || leaked.length) {
@@ -60,6 +60,7 @@ const report = {
   design_library_sources: librarySources,
   claude_install_exit: claude.status,
   claude_skill_present: fs.existsSync(path.join(claudeProject, '.claude', 'skills', 'idra-photo', 'SKILL.md')),
+  claude_critique_present: fs.existsSync(path.join(claudeProject, '.claude', 'skills', 'idra-photo', 'references', 'idra-anti.md')),
 };
 console.log(JSON.stringify(report, null, 2));
-process.exit(report.doctor_exit === 0 && report.simulate_exit === 0 && report.bin_shim_present && librarySources === 6 && report.claude_install_exit === 0 && report.claude_skill_present ? 0 : 1);
+process.exit(report.doctor_exit === 0 && report.simulate_exit === 0 && report.bin_shim_present && librarySources === 6 && report.claude_install_exit === 0 && report.claude_skill_present && report.claude_critique_present ? 0 : 1);

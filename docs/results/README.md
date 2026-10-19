@@ -1,6 +1,11 @@
-# Real generation results
+# Visual results and case studies
 
-Generated and reviewed on **2026-10-16** in Codex desktop with its built-in `image_gen` tool. A manual host called the real Idra queue API, passed the returned prompts to image generation, inspected the outputs, and submitted file-bound review evidence. These are real images, not fixtures or HTML screenshots. This is a small qualitative demonstration, not a general quality benchmark or an autonomous Claude generation test.
+The product and UI batches below were generated and reviewed on **2026-10-16** in Codex desktop with its built-in `image_gen` tool. A manual host called the real Idra queue API, passed the returned prompts to image generation, inspected the outputs, and submitted file-bound review evidence. These batches are real generated images, not fixtures or HTML screenshots. This is a small qualitative demonstration, not a general quality benchmark or an autonomous Claude generation test.
+
+Additional work from **2026-10-19**:
+
+- [Crown kingdom: both user uploads and the final approved rework](crown-kingdom/README.md). Actual editing prompts and retrospective visual notes show the correction of repeated construction and character proportions. These edits used the earlier queue workflow; they are not evidence of the newer strict contract enforcement.
+- [Low Tide Radio: 1500 × 1500 IDRA cover](low-tide-radio/README.md). A code-drawn HTML/SVG cover directed with `idra-taste`, not an image-generation test.
 
 ## Product photos
 

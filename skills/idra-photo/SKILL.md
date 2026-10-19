@@ -9,6 +9,12 @@ Turn a short request into a coherent visual set. The user supplies the intent; y
 
 If the Idra MCP tools are absent, say the local server needs connecting; never invent calls. Setup is in the [Idra Photo repository](https://github.com/bbrainfuckk/idra-photo). A skill alone does not create an image-generation tool or connect a local server to claude.ai.
 
+## Direction and visual critique
+
+For creative or rework prompts and review, read the bundled [IDRA Anti module](references/idra-anti.md). It checks specificity from the overall design down to meaningful small parts: construction, attachment, material, use, local relationships and intentional repetition. People, trees and buildings are examples, not the scope limit. Turn the useful observations into actual prompt instructions and verify them on the output. A successful tool call is not a visual pass.
+
+When art direction needs choosing, read and apply the available `idra-taste` skill if installed; do not require a second user invocation. Its print workflow applies to print work. Preserve a locked camera, cast, symbols, proportions, mood and finish rather than forcing another medium. This repository bundles IDRA Anti; `idra-taste` is a separate optional skill. In hosts without skill dispatch, reading and applying the module is the invocation; printing a slash command does not execute it. Disclose unavailable modules or plugins in design notes when relevant.
+
 ## From a short prompt
 
 - Preserve the user's subject, audience, wording, count, style, exclusions, and requested format. Do not demand a long prompt or JSON. Ask one focused question only when an essential fact is missing: for example, what to depict, or the actual product reference when exact packaging is requested.

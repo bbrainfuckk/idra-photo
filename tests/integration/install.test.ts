@@ -27,6 +27,11 @@ test('install-codex without a Codex CLI edits config.toml safely, idempotently, 
   const ws = path.join(tmpWorkspace(), 'Idra Photo');
   const cfg = path.join(home, 'config.toml');
   fs.writeFileSync(cfg, EXISTING);
+  const module = path.join(home, 'skills', 'idra-photo', 'references', 'idra-anti.md');
+  fs.mkdirSync(path.dirname(module), { recursive: true });
+  fs.writeFileSync(module, 'Earlier local critique module');
+  const userNote = path.join(path.dirname(module), 'my-notes.md');
+  fs.writeFileSync(userNote, 'Keep my notes');
   for (let i = 0; i < 2; i++) {
     const r = run(['install-codex', '--codex', 'none', '--workspace', ws], home);
     assert.equal(r.status, 0, r.stderr);
@@ -37,6 +42,11 @@ test('install-codex without a Codex CLI edits config.toml safely, idempotently, 
   assert.match(text, /IDRA_WORKSPACE = ".*Idra Photo"/);
   assert.ok(fs.existsSync(path.join(ws, 'references')));
   assert.ok(fs.existsSync(path.join(home, 'skills', 'idra-photo', 'SKILL.md')), 'installs the portable skill with the MCP');
+  assert.deepEqual(fs.readFileSync(module), fs.readFileSync(path.join(REPO_ROOT, 'skills', 'idra-photo', 'references', 'idra-anti.md')), 'installs the actual critique resource');
+  const moduleBackups = fs.readdirSync(path.dirname(module)).filter((f) => f.startsWith('idra-anti.md.bak-idra-'));
+  assert.equal(moduleBackups.length, 1, 'changed resources are backed up, unchanged reinstallation is idempotent');
+  assert.equal(fs.readFileSync(path.join(path.dirname(module), moduleBackups[0]!), 'utf8'), 'Earlier local critique module');
+  assert.equal(fs.readFileSync(userNote, 'utf8'), 'Keep my notes');
   assert.ok(fs.readdirSync(home).some((f) => f.startsWith('config.toml.bak-idra-')), 'a backup is written before editing');
   const u = run(['uninstall-codex', '--codex', 'none'], home);
   assert.equal(u.status, 0, u.stderr);
@@ -57,6 +67,7 @@ test('Claude project install preserves other MCPs, installs the skill, and can l
   assert.equal(saved.mcpServers.other.command, 'keep-me');
   assert.equal(saved.mcpServers.idra_photo.type, 'stdio');
   assert.ok(fs.existsSync(path.join(project, '.claude', 'skills', 'idra-photo', 'SKILL.md')));
+  assert.deepEqual(fs.readFileSync(path.join(project, '.claude', 'skills', 'idra-photo', 'references', 'idra-anti.md')), fs.readFileSync(path.join(REPO_ROOT, 'skills', 'idra-photo', 'references', 'idra-anti.md')), 'Claude receives the same critique module');
   const { FakeHost } = await import('../../src/sim/fakeHost.js');
   const spec = saved.mcpServers.idra_photo;
   const host = await FakeHost.connect({ cliPath: CLI, command: spec.command, args: spec.args, env: spec.env });
