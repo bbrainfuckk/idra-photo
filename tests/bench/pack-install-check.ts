@@ -27,6 +27,7 @@ const tarball = path.join(tmp, info.filename);
 const packed = info.files.map((f) => f.path.replace(/\\/g, '/'));
 const required = ['dist/src/cli.js', 'dist/src/main.js', 'dist/src/server.js', 'idra-photo.mjs', 'README.md', 'LICENSE', 'design-library/sources.json', 'examples/consistency/product-photo.json', 'skills/idra-photo/SKILL.md', 'skills/idra-photo/agents/openai.yaml', 'skills/idra-photo/references/idra-anti.md', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'docs/results/README.md', 'docs/results/crown-kingdom/first-upload.jpg', 'docs/results/crown-kingdom/second-upload.jpg', 'docs/results/crown-kingdom/final.png', 'docs/results/low-tide-radio/cover.png'];
 const missing = required.filter((f) => !packed.includes(f));
+for (const entry of ['AGENTS.md', 'CLAUDE.md']) if (!packed.includes(entry)) missing.push(entry);
 const leaked = packed.filter((f) => /^(dist\/tests|tests|src)\/|\.idra|outputs\/|\.sqlite$|\.env/.test(f));
 if (missing.length || leaked.length) {
   console.error(JSON.stringify({ missing, leaked }, null, 2));

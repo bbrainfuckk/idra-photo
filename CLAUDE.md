@@ -1,0 +1,3 @@
+# IDRA Photo
+
+@AGENTS.md

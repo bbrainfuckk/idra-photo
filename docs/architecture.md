@@ -1,6 +1,6 @@
 # Architecture
 
-Idra is a local stdio MCP server plus a SQLite file. The host agent (Codex) does all generation. Idra decides *which* job is next and records *what was actually saved*.
+Idra is a local stdio MCP server plus a SQLite file. The host agent (Codex or Claude with a connected generator) does all generation. Idra decides *which* job is next and records *what was actually saved*. Start with [AGENTS.md](../AGENTS.md) for task routing and [the portable skill](../skills/idra-photo/SKILL.md) for production behavior.
 
 ```
 Codex agent ── stdio MCP ──> idra-photo serve --workspace <dir>
@@ -15,7 +15,7 @@ Codex agent ── stdio MCP ──> idra-photo serve --workspace <dir>
 
 1. `idra_create_batch` stores the request, references (validated, hashed, copied), constraints, and one row per job with its fully assembled prompt.
 2. `idra_step` without `completed` claims one job in a `BEGIN IMMEDIATE` transaction and returns it: prompt, reference paths, aspect, `save_to`, and an attempt token.
-3. Codex generates with its own tool and either copies the file to `save_to` or passes its path as `artifact_path`. Only authorized folders are accepted.
+3. The host generates with its connected image tool and either copies the file to `save_to` or passes its path as `artifact_path`. Only authorized folders are accepted.
 4. `idra_step` with `completed` validates the image and, for consistency batches, checks the required file-bound review before copying it to `outputs/`, committing completion, and claiming the next job. Missing reviews leave the attempt open; failed reviews use bounded retries.
 
 No call blocks while an image is being made. Waiting is stored state, not a request that stays open.

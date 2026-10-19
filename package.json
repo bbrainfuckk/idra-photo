@@ -29,6 +29,8 @@
     "examples/codex",
     "examples/prompts.md",
     "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
     "LICENSE",
     "SECURITY.md",
     "THIRD_PARTY_NOTICES.md"
