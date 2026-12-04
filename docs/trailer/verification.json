@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-16",
+  "date": "2026-12-04",
   "renderer": "idra-motion",
   "master": {
     "fps": 60,
@@ -11,53 +11,54 @@
   },
   "visual_check": {
     "inspected_beats_seconds": [
-      2.1,
-      6.7,
-      11,
-      15.5,
-      19.6,
-      22.5,
-      26,
-      30.8,
-      34.5
+      0.9,
+      2.4,
+      3.9,
+      6,
+      7.6,
+      9,
+      9.8,
+      10.7,
+      11.95,
+      14.4,
+      15.1,
+      16.15,
+      17.2,
+      18.3,
+      19.8,
+      21.1
     ],
-    "draft_browser_playback": {
-      "duration_seconds": 36,
-      "reached_end": true,
-      "muted": false,
-      "media_error": null
-    },
-    "notes": "Actual generated examples inspected at every beat, including rejected and corrected UI. Browser playback checked through the final title card with soundtrack enabled. Technical checks do not constitute an independent designer benchmark."
+    "notes": "Stills inspected at every beat: request and brief, the skincare pair, the rejected and accepted dashboards with loupes on the same spot, the crown kingdom wipe and each tour stop with its upload inset, and the gallery. Both files decode without errors. Technical checks do not constitute an independent designer benchmark."
   },
   "files": [
     {
       "file": "idra-photo-master.mp4",
-      "bytes": 14727986,
-      "sha256": "1dfc990ca218cba7f3982dd89c0a492bee8fe28c9a4a92b668954c805cfea566",
+      "bytes": 18992709,
+      "sha256": "62e2cc17a9697f0bbf95ebbb480f3078c9b51bc12255d91a0468a65be962098c",
       "width": 1920,
       "height": 1080,
-      "duration_seconds": 36,
+      "duration_seconds": 21.3,
       "fps": 60,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": 48000,
-      "measured_lufs": -16.14,
-      "measured_true_peak_db": -6.2,
+      "measured_lufs": -16.0,
+      "measured_true_peak_db": -6.9,
       "decode_check": "pass"
     },
     {
       "file": "idra-photo-trailer.mp4",
-      "bytes": 3995686,
-      "sha256": "755fb89d990644bac6eebe4cb44d6b155c4f754c31125a962c9832807863cd5c",
+      "bytes": 5726939,
+      "sha256": "3ce95fa210ce8c77de4db90c597b0a8c5505f8f3f65ea5d52f5e0b19b8d8d66e",
       "width": 1920,
       "height": 1080,
-      "duration_seconds": 36,
+      "duration_seconds": 21.3,
       "fps": 30,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": 48000,
-      "measured_lufs": -16.14,
-      "measured_true_peak_db": -6.21,
+      "measured_lufs": -16.0,
+      "measured_true_peak_db": -6.9,
       "decode_check": "pass"
     }
   ],
@@ -65,6 +66,7 @@
     "file": "poster.jpg",
     "width": 1920,
     "height": 1080,
-    "source_time_seconds": 2.1
+    "source_time_seconds": 10.4,
+    "sha256": "e29333d251c95520be4085ca640603f5419d368b0096658b9e121f110707690d"
   }
 }

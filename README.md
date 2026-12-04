@@ -124,7 +124,7 @@ Each can be `off`, `high`, or `strict`. A valid image file is not proof the prod
 
 ## Watch the trailer
 
-[![Watch the 36-second Idra Photo trailer](docs/trailer/poster.jpg)](docs/trailer/idra-photo-trailer.mp4)
+[![Watch the 21-second Idra Photo trailer](docs/trailer/poster.jpg)](docs/trailer/idra-photo-trailer.mp4)
 
 [Watch or download the trailer](https://github.com/bbrainfuckk/idra-photo/raw/refs/heads/main/docs/trailer/idra-photo-trailer.mp4) · [Scene, credits, and render details](docs/trailer/README.md)
 

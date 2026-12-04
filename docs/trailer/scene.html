@@ -2,254 +2,265 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Idra Photo — Keep the look</title>
+<title>Idra Photo</title>
 <!--
-IDRA PHOTO TRAILER • 1920 × 1080 • 36 seconds • caption-led, no narration.
-All footage assets are the real 2026-10-16 Codex generation results in idra-photo.
-No application dashboard is invented: the prompt, brief and review graphics illustrate the workflow.
-BEAT SHEET — seconds | ON SCREEN / ACTION | HEARD
-00.0–03.5 | idra-photo / One simple prompt. One consistent direction. Four real results arrive. | warm chord, soft impacts
-03.5–08.0 | Start with one sentence. A short skincare request types in. | whoosh, synchronized key ticks
-08.0–13.0 | Set the look. Keep it fixed. Palette, lighting, finish and allowed angle appear beside the photo. | four ticks, rising pluck
-13.0–17.5 | The same direction. A new angle. Both accepted product photos reveal. | paired pops, steady music
-17.5–23.5 | Catch the drift. One blue accent. Actual rejected dashboard with green marks; then corrected attempt. | muted reject tap, correction click
-23.5–28.5 | Matching UI concepts, too. Accepted dashboard and settings arrive together. | paired pops, chord lift
-28.5–32.0 | Your tools. One saved brief. Codex / Claude connect to Skill + local MCP. Generator requirement is visible. | two connection ticks
-32.0–36.0 | idra-photo / Your AI generates. Idra manages the batch. GitHub address, real results. | final impact, resolved chord
+  Idra Photo trailer, 15 s, 1920 x 1080 (also the silent looping preview on idra-ai.com and marvin.idra-ai.com).
+  Every image is a real file from docs/results: the skincare pair from "Make 2 square skincare photos.", the
+  dashboard rejected for green arrows under the one-blue-accent rule and its retry, the crown kingdom before and
+  after its citizens were made individual, and the four idra-taste gallery pieces (drawn in code, not generated).
+
+  BEAT SHEET (seconds)   what is SEEN
+   0.30  "YOUR REQUEST", the one sentence types itself
+   1.55  the brief it keeps appears as four ruled rows (palette, light, finish, change)
+   2.75  "Same look. New angle."  the two accepted bottles spring in, captions
+   4.95  "Extra green? Rejected."  the first dashboard, a red loupe on the green arrow
+   6.45  "Corrected. Accepted."    the retry springs in, an ink loupe on the blue arrow
+   8.40  "Same scene. Every detail its own."  the crown kingdom upload
+   9.20  a red line wipes it to the approved image
+  10.70  camera tour of the approved image, one stop a second, each named under the frame, with the same
+         spot in the upload as a BEFORE inset: citizens, belfry, observatory, cistern terraces, gabled archive,
+         orchard bastion, beacon tower (the changes listed in docs/results/crown-kingdom/README.md)
+  17.60  back out to the whole kingdom
+  18.70  "Plus covers and posters."  Biyahe, Low Tide Radio, Compline, Night Market; "drawn in code with idra-taste"
+  20.70  fade to paper, the loop starts again on paper
+  Keep the top-left 560 x 160 clear: idra-ai.com puts its product label there.
 -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Hanken+Grotesk:wght@500;700&display=block" rel="stylesheet">
 <style>
-@font-face{font-family:IDRA;src:url("/fonts/Inter-opsz.woff2") format("woff2");font-weight:100 900}
-:root{--paper:#f2f0e9;--ink:#191b1d;--muted:#777a7d;--line:#d5d4cf;--blue:#3868ed}
-html,body{margin:0;height:100%;overflow:hidden;background:#191b1d}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:IDRA,sans-serif;-webkit-font-smoothing:antialiased}
-#stage *{box-sizing:border-box}
-.scene,.cam{position:absolute;inset:0;width:1920px;height:1080px}
-.scene{visibility:hidden;background:var(--paper)}
-.cam{transform-origin:0 0}
-.dark{background:var(--ink);color:var(--paper)}
-.abs{position:absolute}
-.kicker{font-size:23px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.head{font-size:88px;line-height:1.04;font-weight:600;letter-spacing:-.055em;margin:0}
-.sub{font-size:32px;line-height:1.4;font-weight:400;color:var(--muted)}
-.result{position:absolute;object-fit:cover;border:1px solid rgba(0,0,0,.09);border-radius:8px}
-.caret{display:inline-block;height:1em;width:3px;background:var(--blue);margin-left:5px;vertical-align:-.12em}
-#header{position:absolute;left:86px;right:86px;top:54px;display:flex;align-items:center;justify-content:space-between;z-index:10;height:48px;border-bottom:1px solid;padding-bottom:25px}
-#header b{font-size:25px;letter-spacing:-.035em;font-weight:700}
-#chapter{font-size:18px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-#progress{position:absolute;left:86px;top:1018px;height:2px;background:var(--blue);z-index:10}
-#footer{position:absolute;left:86px;right:86px;top:1036px;z-index:10;display:flex;justify-content:space-between;font-size:17px;font-weight:500;letter-spacing:.02em}
-.wordmark{font-size:148px;line-height:1.05;font-weight:600;letter-spacing:-.075em}
-.rule{display:flex;align-items:center;gap:23px;border-bottom:1px solid var(--line);height:90px;font-size:29px;font-weight:500}
-.rule em{font-style:normal;color:var(--muted);display:inline-block;width:113px;font-size:23px;font-weight:400}
-.dot{display:inline-block;width:22px;height:22px;border-radius:50%;flex-shrink:0}
-.check{display:inline-flex;align-items:center;justify-content:center;border:2px solid currentColor;border-radius:50%;width:30px;height:30px;font-size:20px;font-weight:600}
-.label{font-size:22px;font-weight:500;color:var(--muted)}
-.client{position:absolute;top:450px;width:430px;height:220px;border:1px solid #c7c7c1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:500;letter-spacing:-.04em;background:#faf9f5}
-.connector{position:absolute;top:559px;width:150px;height:2px;background:var(--blue);transform-origin:0 0}
+  html, body { margin: 0; background: #f7f3ea; overflow: hidden; height: 100%; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #f7f3ea; color: #111;
+    font-family: "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage * { box-sizing: border-box; }
+  .scene, .cam { position: absolute; inset: 0; }
+  .scene { visibility: hidden; }
+  .cam { transform-origin: 0 0; }
+  .abs { position: absolute; white-space: nowrap; }
+  .mono { font-family: "Google Sans Code", monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .lbl { font-size: 30px; font-weight: 500; color: #6b655c; }
+  .h { font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+  .req { font-family: "Google Sans Code", monospace; font-size: 70px; font-weight: 500; letter-spacing: -0.01em; }
+  .row { position: absolute; left: 360px; width: 1200px; height: 92px; border-top: 2px solid #ddd5c6; display: flex; align-items: center; }
+  .row b { font-family: "Google Sans Code", monospace; font-size: 28px; font-weight: 500; letter-spacing: .08em; color: #6b655c; width: 300px; }
+  .row span { font-size: 46px; font-weight: 500; letter-spacing: -0.02em; }
+  .row.red span { color: #c8371d; }
+  .img { position: absolute; background-size: cover; border: 2px solid #ddd5c6; border-radius: 14px; }
+  .cap { font-family: "Google Sans Code", monospace; font-size: 30px; font-weight: 600; letter-spacing: .06em; }
+  .loupe { position: absolute; width: 340px; height: 340px; border-radius: 50%; background-repeat: no-repeat; border: 8px solid #c8371d; }
+  .frame { position: absolute; overflow: hidden; border: 2px solid #ddd5c6; border-radius: 14px; background: #111; }
+  .frame .in, .frame .k { position: absolute; inset: 0; }
+  .frame .k { background-size: cover; background-position: center; }
+  .wipe { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #c8371d; }
+  .inset { position: absolute; right: 22px; bottom: 22px; width: 384px; height: 216px; overflow: hidden; border: 4px solid #f7f3ea; border-radius: 10px; background: #111; }
+  .inset .k { position: absolute; inset: 0; background-size: cover; background-position: center; transform-origin: 0 0; }
+  .inset b { position: absolute; left: 10px; top: 10px; background: #f7f3ea; color: #111; font: 600 20px "Google Sans Code", monospace; letter-spacing: .08em; padding: 4px 8px; border-radius: 4px; }
+  .tile { position: absolute; top: 330px; height: 380px; background-size: cover; border: 2px solid #ddd5c6; border-radius: 10px; }
+  .caret { display: inline-block; width: 5px; height: .9em; background: #c8371d; margin-left: 6px; vertical-align: -0.08em; }
 </style>
 </head>
 <body>
 <div id="stage">
-<section class="scene dark" id="s0"><div class="cam" id="cam0">
- <div class="abs wordmark" id="introName" style="left:110px;top:255px">idra-photo</div>
- <div class="abs" id="introLine" style="left:118px;top:455px;font-size:49px;line-height:1.2;letter-spacing:-.035em">One simple prompt.<br>One consistent direction.</div>
- <div class="abs" id="introTag" style="left:120px;top:660px;padding:17px 24px;border:1px solid #575a5c;border-radius:6px;font-size:24px;color:#bcbfc1">Skill + MCP · for designers</div>
- <img class="result introTile" src="../results/product/1.png" style="left:1090px;top:180px;width:330px;height:330px" alt="First accepted skincare product photo">
- <img class="result introTile" src="../results/ui/1.png" style="left:1445px;top:180px;width:330px;height:330px" alt="Accepted analytics dashboard">
- <img class="result introTile" src="../results/product/2.png" style="left:1090px;top:535px;width:330px;height:330px" alt="Second matching skincare photo">
- <img class="result introTile" src="../results/ui/2.png" style="left:1445px;top:535px;width:330px;height:330px" alt="Matching settings concept">
- <div class="abs label" id="introCaption" style="left:1090px;top:904px;color:#a4a8aa">Real generated results</div>
-</div></section>
+  <section class="scene" id="s1"><div class="cam" id="c1">
+    <div class="abs mono lbl" id="reqLbl" style="left:360px;top:250px">Your request</div>
+    <div class="abs req" id="req" style="left:360px;top:300px"></div>
+    <div class="abs mono lbl" id="briefLbl" style="left:360px;top:520px">The brief it keeps for every image</div>
+    <div class="row" id="r0" style="top:580px"><b>PALETTE</b><span>Cream and neutrals</span></div>
+    <div class="row" id="r1" style="top:672px"><b>LIGHT</b><span>Soft, from the upper left</span></div>
+    <div class="row" id="r2" style="top:764px"><b>FINISH</b><span>Matte, editorial</span></div>
+    <div class="row red" id="r3" style="top:856px"><b>CHANGE</b><span>The angle only</span></div>
+  </div></section>
 
-<section class="scene" id="s1"><div class="cam" id="cam1">
- <h1 class="abs head" id="promptHead" style="left:110px;top:240px">Start with<br>one sentence.</h1>
- <div class="abs sub" id="promptSub" style="left:116px;top:480px;width:660px">You bring the idea.<br>The skill handles the detailed brief.</div>
- <div class="abs" id="promptPanel" style="left:880px;top:248px;width:920px;height:490px;background:#faf9f6;border:1px solid #d5d4cf;border-radius:12px;padding:58px">
-  <div class="kicker" style="color:#777a7d">Your request</div>
-  <div id="promptText" style="font-size:52px;font-weight:500;line-height:1.25;letter-spacing:-.035em;margin-top:55px;min-height:150px;white-space:pre-wrap"></div>
-  <div id="briefReady" style="position:absolute;left:58px;right:58px;bottom:50px;border-top:1px solid #deded7;padding-top:26px;font-size:25px;color:#3868ed">Short request → strict design brief</div>
- </div>
-</div></section>
+  <section class="scene" id="s2"><div class="cam" id="c2">
+    <div class="abs h" id="h2" style="left:340px;top:170px">Same look. New angle.</div>
+    <div class="img" id="b1" style="left:340px;top:310px;width:600px;height:600px;background-image:url(../results/product/1.png)"></div>
+    <div class="img" id="b2" style="left:980px;top:310px;width:600px;height:600px;background-image:url(../results/product/2.png)"></div>
+    <div class="abs cap" id="bc1" style="left:340px;top:934px">01 · Front view</div>
+    <div class="abs cap" id="bc2" style="left:980px;top:934px">02 · New angle <span style="color:#c8371d">✓</span></div>
+  </div></section>
 
-<section class="scene" id="s2"><div class="cam" id="cam2">
- <h1 class="abs head" id="rulesHead" style="left:110px;top:185px">Set the look.<br>Keep it fixed.</h1>
- <div class="abs" style="left:116px;top:444px;width:725px" id="rulesList">
-  <div class="rule"><span class="dot" style="background:#d9c6ab"></span><em>Palette</em>Cream + neutrals</div>
-  <div class="rule"><span class="dot" style="background:#e8dfcc"></span><em>Lighting</em>Soft upper left</div>
-  <div class="rule"><span class="dot" style="background:#c9c9bf"></span><em>Finish</em>Matte editorial</div>
-  <div class="rule"><span class="dot" style="background:#3868ed"></span><em>Variation</em>Angle only</div>
- </div>
- <img class="result" id="rulePhoto" src="../results/product/1.png" style="left:1010px;top:158px;width:750px;height:750px" alt="Cream editorial skincare photo">
- <div class="abs label" id="ruleCaption" style="left:1010px;top:936px">The same rules follow every image.</div>
-</div></section>
+  <section class="scene" id="s3"><div class="cam" id="c3">
+    <div class="abs h" id="h3a" style="left:300px;top:170px">Extra green? <span style="color:#c8371d">Rejected.</span></div>
+    <div class="abs h" id="h3b" style="left:300px;top:170px">Corrected. Accepted.</div>
+    <div class="img" id="u1" style="left:300px;top:310px;width:640px;height:640px;background-image:url(../results/ui/rejected-1.png)"></div>
+    <div class="img" id="u2" style="left:980px;top:310px;width:640px;height:640px;background-image:url(../results/ui/1.png)"></div>
+    <div class="loupe" id="l1"></div>
+    <div class="loupe" id="l2" style="border-color:#111"></div>
+    <div class="abs cap" id="uc1" style="left:300px;top:972px;color:#c8371d">✕ Rejected · extra green</div>
+    <div class="abs cap" id="uc2" style="left:980px;top:972px">✓ Accepted · one blue accent</div>
+  </div></section>
 
-<section class="scene" id="s3"><div class="cam" id="cam3">
- <h1 class="abs head" id="pairHead" style="left:110px;top:154px;font-size:74px">The same direction. A new angle.</h1>
- <img class="result" id="pairOne" src="../results/product/1.png" style="left:300px;top:290px;width:630px;height:630px" alt="Front-view skincare bottle">
- <img class="result" id="pairTwo" src="../results/product/2.png" style="left:990px;top:290px;width:630px;height:630px" alt="Matching bottle with a foreshortened pump">
- <div class="abs label" id="pairLabelOne" style="left:300px;top:946px">01 / front view</div>
- <div class="abs label" id="pairLabelTwo" style="left:990px;top:946px">02 / angle variation</div>
-</div></section>
+  <section class="scene" id="s4"><div class="cam" id="c4">
+    <div class="abs h" id="h4" style="left:360px;top:170px">Same scene. Every detail <span style="color:#c8371d">its own.</span></div>
+    <div class="frame" id="kf" style="left:360px;top:300px;width:1200px;height:675px"><div class="in" id="kin" style="transform-origin:0 0">
+      <div class="k" style="background-image:url(../results/crown-kingdom/first-upload.jpg)"></div>
+      <div class="k" id="k1" style="background-image:url(../results/crown-kingdom/final.png)"></div>
+      <div class="wipe" id="kl"></div>
+    </div>
+      <div class="inset" id="ki"><div class="k" id="kib" style="background-image:url(../results/crown-kingdom/first-upload.jpg)"></div><b>BEFORE</b></div>
+    </div>
+    <div class="abs cap" id="kc" style="left:360px;top:995px"></div>
+  </div></section>
 
-<section class="scene" id="s4"><div class="cam" id="cam4">
- <h1 class="abs head" id="reviewHead" style="left:110px;top:184px">Catch the drift.</h1>
- <div class="abs" id="reviewRule" style="left:116px;top:345px;font-size:36px;display:flex;align-items:center;gap:18px"><i class="dot" style="background:#3868ed"></i>One blue accent.</div>
- <div class="abs" id="reviewCrop" style="left:116px;top:446px;width:765px;height:234px;overflow:hidden;border:1px solid #c8c9c8;border-radius:8px;background:white">
-  <img src="../results/ui/rejected-1.png" style="position:absolute;width:1560px;height:1560px;max-width:none;left:-325px;top:-175px" alt="Actual rejected green trend marks">
-  <div id="cropCover" style="position:absolute;inset:0;background:#f2f0e9;display:flex;align-items:center;justify-content:center;gap:18px;font-size:36px;color:#3868ed"><span class="check">✓</span>Original rule retained</div>
- </div>
- <div class="abs" id="reviewVerdict" style="left:116px;top:728px;font-size:47px;font-weight:500;letter-spacing:-.035em"></div>
- <div class="abs sub" id="reviewNote" style="left:116px;top:803px;width:765px;font-size:27px">A failed review triggers a correction.<br>The brief stays locked.</div>
- <div class="abs" id="reviewImage" style="left:1030px;top:172px;width:750px;height:750px;overflow:hidden;border:1px solid #d5d4cf;border-radius:8px">
-  <img src="../results/ui/rejected-1.png" style="position:absolute;inset:0;width:750px;height:750px" alt="Rejected UI output with green accents">
-  <img id="reviewFixed" src="../results/ui/1.png" style="position:absolute;inset:0;width:750px;height:750px" alt="Accepted corrected blue-only UI output">
- </div>
- <div class="abs label" id="reviewImageLabel" style="left:1030px;top:946px"></div>
-</div></section>
-
-<section class="scene" id="s5"><div class="cam" id="cam5">
- <h1 class="abs head" id="uiHead" style="left:110px;top:150px;font-size:76px">Matching UI concepts, too.</h1>
- <img class="result" id="uiOne" src="../results/ui/1.png" style="left:225px;top:285px;width:680px;height:680px" alt="Accepted analytics dashboard concept">
- <img class="result" id="uiTwo" src="../results/ui/2.png" style="left:1015px;top:285px;width:680px;height:680px" alt="Matching account settings concept">
-</div></section>
-
-<section class="scene" id="s6"><div class="cam" id="cam6">
- <h1 class="abs head" id="clientsHead" style="left:0;right:0;top:202px;text-align:center;font-size:86px">Your tools. One saved brief.</h1>
- <div class="client" id="codexClient" style="left:210px">Codex</div>
- <div class="connector" id="connectLeft" style="left:640px"></div>
- <div class="abs" id="sharedBrief" style="left:790px;top:437px;width:340px;height:246px;background:#3868ed;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:42px;font-weight:500;letter-spacing:-.035em;line-height:1.15">One saved<br>design brief</div>
- <div class="connector" id="connectRight" style="left:1130px"></div>
- <div class="client" id="claudeClient" style="left:1280px">Claude</div>
- <div class="abs" id="clientsLine" style="left:0;right:0;top:758px;text-align:center;font-size:38px;font-weight:500;letter-spacing:-.025em">Skill + local MCP</div>
- <div class="abs sub" id="clientsNote" style="left:0;right:0;top:843px;text-align:center;font-size:27px">Claude requires a connected image-generation tool.</div>
-</div></section>
-
-<section class="scene dark" id="s7"><div class="cam" id="cam7">
- <div class="abs wordmark" id="outroName" style="left:0;right:0;top:212px;text-align:center;font-size:170px">idra-photo</div>
- <div class="abs" id="outroLine" style="left:0;right:0;top:435px;text-align:center;font-size:44px;letter-spacing:-.03em;color:#c6c9c9">Your AI generates. Idra manages the batch.</div>
- <img class="result outroTile" src="../results/product/1.png" style="left:567px;top:575px;width:180px;height:180px" alt="Product result one">
- <img class="result outroTile" src="../results/product/2.png" style="left:769px;top:575px;width:180px;height:180px" alt="Product result two">
- <img class="result outroTile" src="../results/ui/1.png" style="left:971px;top:575px;width:180px;height:180px" alt="Dashboard result">
- <img class="result outroTile" src="../results/ui/2.png" style="left:1173px;top:575px;width:180px;height:180px" alt="Settings result">
- <div class="abs" id="outroUrl" style="left:0;right:0;top:861px;text-align:center;font-size:34px;font-weight:500;letter-spacing:-.02em">github.com/bbrainfuckk/idra-photo</div>
-</div></section>
-<div id="header"><b>idra-photo</b><span id="chapter"></span></div>
-<div id="progress"></div>
-<div id="footer"><span>Real generated results · illustrated workflow</span><span>Built with idra-motion</span></div>
+  <section class="scene" id="s5"><div class="cam" id="c5">
+    <div class="abs h" id="h5" style="left:102px;top:170px">Plus covers and posters.</div>
+    <div class="tile" id="g0" style="left:102px;width:587px;background-image:url(../results/claude-gallery/biyahe.jpg)"></div>
+    <div class="tile" id="g1" style="left:717px;width:380px;background-image:url(../results/claude-gallery/low-tide-radio.jpg)"></div>
+    <div class="tile" id="g2" style="left:1125px;width:380px;background-image:url(../results/claude-gallery/compline.png)"></div>
+    <div class="tile" id="g3" style="left:1533px;width:285px;background-image:url(../results/claude-gallery/night-market.jpg)"></div>
+    <div class="abs mono lbl" id="g4" style="left:102px;top:760px">Drawn in code with idra-taste · all in the repo</div>
+  </div></section>
 </div>
 <script type="module">
-import { clamp, lerp, seg, ease, easeOut, spring, vis, cam, typed, $, $$ } from "/engine/motion.js";
+import { clamp, lerp, seg, ease, easeIn, spring, vis, cam, typed, $, $$ } from "/engine/motion.js";
 import { mix, PROGRESSION } from "/engine/sound.js";
 import { film } from "/engine/stage.js";
 
-const DURATION=36;
-const BEATS=[
- {at:0,end:3.5,label:"Keep the look"},
- {at:3.5,end:8,label:"The prompt"},
- {at:8,end:13,label:"The design brief"},
- {at:13,end:17.5,label:"Product photos"},
- {at:17.5,end:23.5,label:"Review + correction"},
- {at:23.5,end:28.5,label:"UI concepts"},
- {at:28.5,end:32,label:"Skill + MCP"},
- {at:32,end:36,label:"Start creating"},
+const WIDTH = 1920, HEIGHT = 1080, DURATION = 21.3;
+const REQ = "Make 2 square skincare photos.";
+const T = { req: 0.3, cps: 30, brief: 1.55, gap: 0.14, s2: 2.75, s3: 4.95, fix: 6.45, s4: 8.4, wipe: 9.2, tour: 10.7, s5: 18.7, fade: 20.7 };
+// Tour stops on the approved image: [x %, y %, zoom, caption]. Places from docs/results/crown-kingdom/README.md.
+const STOPS = [
+  [40, 66, 2.0, "Citizens · bald, silver bun, braids, caps, hoods"],
+  [20, 26, 2.6, "Belfry · an open tower with its bell"],
+  [38, 18, 2.6, "Observatory · its own island"],
+  [29, 44, 2.6, "Cistern terraces · water stepping down"],
+  [82, 57, 2.4, "Gabled archive · a long lit hall"],
+  [85, 78, 2.4, "Orchard bastion · trees on real terraces"],
+  [93, 15, 2.6, "Beacon tower · a lit lookout"],
 ];
-const PROMPT="Make 2 square skincare photos.";
-const TYPE_AT=4.40, TYPE_CPS=23;
-const RULE_AT=[8.60,8.94,9.28,9.62];
-const CORRECT_AT=20.65;
-const E=Object.fromEntries($$("[id]").map(el=>[el.id,el]));
-const scenes=BEATS.map((_,i)=>E["s"+i]);
-const introTiles=$$(".introTile"),outroTiles=$$(".outroTile"),rules=$$("#rulesList .rule");
-function rise(el,t,at,{dy=36,dx=0,w=13,z=.94}={}){
- const k=spring(t-at,w,z);
- vis(el,clamp(k*1.5));
- el.style.transform="translate("+lerp(dx,0,k)+"px,"+lerp(dy,0,k)+"px)";
+const STEP = 1.05, MOVE = 0.45, TOUR_END = T.tour + (STOPS.length - 1) * STEP + 0.6;
+// Camera on the kingdom: centre (cx, cy in %) at zoom z, kept inside the image.
+function view(t) {
+  let a = [50, 50, 1], b = a, k = 0;
+  const keys = [[T.tour - MOVE, [50, 50, 1]], ...STOPS.map((st, i) => [T.tour + i * STEP, st]), [TOUR_END + MOVE + 0.1, [50, 50, 1]]];
+  for (let i = 0; i < keys.length; i++) {
+    const [at, v] = keys[i];
+    if (t >= at) { a = v; b = keys[i + 1] ? keys[i + 1][1] : v; k = keys[i + 1] ? ease(seg(t, keys[i + 1][0] - MOVE, keys[i + 1][0])) : 0; }
+  }
+  if (t < keys[0][0]) return [50, 50, 1];
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), k))];
 }
-function draw(t){
- let n=BEATS.findIndex(b=>t>=b.at&&t<b.end);if(n<0)n=t>=36?7:0;
- scenes.forEach((el,i)=>vis(el,i===n?1:0));
- const dark=n===0||n===7;
- E.header.style.color=dark?"#f2f0e9":"#191b1d";
- E.header.style.borderColor=dark?"#3f4244":"#d5d4cf";
- E.footer.style.color=dark?"#858b8d":"#818487";
- E.chapter.textContent=String(n+1).padStart(2,"0")+" / 08 · "+BEATS[n].label;
- E.progress.style.width=(1748*clamp(t/DURATION))+"px";
- const b=BEATS[n],local=t-b.at;
- const c=E["cam"+n];
- cam(c,960,540,lerp(1.012,1,ease(seg(local,0,b.end-b.at))));
- if(n===0){
-  rise(E.introName,t,.18,{dy:48});rise(E.introLine,t,.58);rise(E.introTag,t,1.0);
-  introTiles.forEach((el,i)=>rise(el,t,.35+i*.16,{dy:65,dx:18,w:12}));
-  rise(E.introCaption,t,1.2,{dy:12});
- }
- if(n===1){
-  rise(E.promptHead,t,3.65);rise(E.promptSub,t,3.90);rise(E.promptPanel,t,3.77,{dy:50,dx:40});
-  typed(E.promptText,PROMPT,t,TYPE_AT,TYPE_CPS);
-  rise(E.briefReady,t,6.12,{dy:14});
- }
- if(n===2){
-  rise(E.rulesHead,t,8.08);rise(E.rulePhoto,t,8.20,{dy:44,dx:40});
-  rules.forEach((el,i)=>rise(el,t,RULE_AT[i],{dy:14,dx:-22}));
-  rise(E.ruleCaption,t,10.02,{dy:12});
- }
- if(n===3){
-  rise(E.pairHead,t,13.08,{dy:25});
-  rise(E.pairOne,t,13.20,{dy:48,dx:-32});rise(E.pairTwo,t,13.55,{dy:48,dx:32});
-  rise(E.pairLabelOne,t,13.70,{dy:12});rise(E.pairLabelTwo,t,13.90,{dy:12});
- }
- if(n===4){
-  rise(E.reviewHead,t,17.58,{dy:30});rise(E.reviewRule,t,17.85,{dy:18});
-  rise(E.reviewCrop,t,18.12,{dy:26});rise(E.reviewImage,t,17.72,{dy:40,dx:30});
-  const k=ease(seg(t,CORRECT_AT,CORRECT_AT+.65));
-  E.reviewFixed.style.clipPath="inset(0 "+(100*(1-k))+"% 0 0)";
-  vis(E.cropCover,easeOut(seg(t,CORRECT_AT+.25,CORRECT_AT+.75)));
-  E.reviewVerdict.textContent=t<CORRECT_AT?"Extra green? Reject.":"Correct. Review again.";
-  E.reviewVerdict.style.color=t<CORRECT_AT?"#191b1d":"#3868ed";
-  rise(E.reviewVerdict,t,18.30,{dy:16});rise(E.reviewNote,t,18.55,{dy:12});
-  E.reviewImageLabel.textContent=t<CORRECT_AT?"Actual rejected attempt":"Accepted corrected attempt";
-  rise(E.reviewImageLabel,t,18.0,{dy:12});
- }
- if(n===5){
-  rise(E.uiHead,t,23.58,{dy:25});rise(E.uiOne,t,23.75,{dy:55,dx:-35});rise(E.uiTwo,t,24.05,{dy:55,dx:35});
- }
- if(n===6){
-  rise(E.clientsHead,t,28.58,{dy:25});rise(E.sharedBrief,t,28.72,{dy:24});
-  rise(E.codexClient,t,28.80,{dy:25,dx:-25});rise(E.claudeClient,t,28.98,{dy:25,dx:25});
-  E.connectLeft.style.transform="scaleX("+easeOut(seg(t,29.05,29.42))+")";
-  E.connectRight.style.transform="scaleX("+easeOut(seg(t,29.18,29.55))+")";
-  rise(E.clientsLine,t,29.20,{dy:16});rise(E.clientsNote,t,29.50,{dy:12});
- }
- if(n===7){
-  rise(E.outroName,t,32.12,{dy:50});rise(E.outroLine,t,32.50,{dy:25});
-  outroTiles.forEach((el,i)=>rise(el,t,32.60+i*.11,{dy:45}));
-  rise(E.outroUrl,t,33.05,{dy:16});
- }
+function aim(el, w, h, [cx, cy, z]) {
+  const tx = clamp(w / 2 - cx / 100 * w * z, w - w * z, 0), ty = clamp(h / 2 - cy / 100 * h * z, h - h * z, 0);
+  el.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
 }
-async function sound(ctx){
- const m=mix(ctx,{levels:{vo:.6,sfx:.34,music:.48}});
- m.pad(0,4,DURATION,PROGRESSION,{pluck:true});
- // A quiet pulse supports the edit without obscuring the product images.
- for(let at=0;at<32;at+=2){
-  m.tone({freq:82.41,at,dur:.24,peak:.12,attack:.006,release:.23,cutoff:210});
- }
- const cues=[
-  m.sfx("pop",.28,.25,.85),
-  ...BEATS.slice(1).map((b,i)=>m.sfx("whoosh",b.at-.12,.16,i===6?.78:1.08)),
-  m.keys(TYPE_AT,PROMPT.length,TYPE_CPS,.12,11),
-  ...RULE_AT.map((at,i)=>m.sfx("tick",at+.04,.23,.92+i*.08)),
-  m.sfx("pop",13.28,.23,.90),m.sfx("pop",13.63,.23,1.03),
-  m.sfx("click",18.32,.33,.68),
-  m.sfx("click",CORRECT_AT,.48,1.08),m.sfx("pop",CORRECT_AT+.48,.28,1.12),
-  m.sfx("pop",23.83,.23,.96),m.sfx("pop",24.13,.23,1.08),
-  m.sfx("tick",29.20,.24,1),m.sfx("tick",29.40,.24,1.15),
-  m.sfx("impact",32.10,.38,.88),
- ];
- await Promise.all(cues);
+// The green arrow on the first dashboard sits at (320, 282) in the 1254 px image; same spot on the retry.
+const SRC = 1254, SPOT = [320, 282], ZOOM = 2.0;
+
+const stage = $("#stage");
+stage.style.width = `${WIDTH}px`;
+stage.style.height = `${HEIGHT}px`;
+const E = Object.fromEntries($$("[id]").map((el) => [el.id, el]));
+
+// A loupe over image box `box` (left, top, size), showing the same image at ZOOM of its source size.
+function loupe(el, box, url) {
+  const k = box[2] / SRC, cx = box[0] + SPOT[0] * k, cy = box[1] + SPOT[1] * k;
+  el.style.left = `${cx - 170 + 60}px`; el.style.top = `${cy - 170 + 50}px`;
+  el.style.backgroundImage = `url(${url})`;
+  el.style.backgroundSize = `${SRC * ZOOM}px`;
+  el.style.backgroundPosition = `${162 - SPOT[0] * ZOOM}px ${162 - SPOT[1] * ZOOM}px`;
 }
-film({width:1920,height:1080,duration:DURATION,draw,sound,
- fonts:["400 40px IDRA","500 40px IDRA","600 40px IDRA","700 40px IDRA"],
- ready:async()=>{for(const img of document.images)if(!img.naturalWidth)throw new Error("Missing image: "+img.src);}
-});
+loupe(E.l1, [300, 310, 640], "../results/ui/rejected-1.png");
+loupe(E.l2, [980, 310, 640], "../results/ui/1.png");
+
+const pop = (el, k, dy = 60) => { el.style.opacity = clamp(k * 1.5); el.style.transform = `translateY(${lerp(dy, 0, k)}px)`; };
+const grow = (el, k) => { el.style.opacity = clamp(k * 1.5); el.style.transform = `scale(${lerp(0.4, 1, k)})`; };
+
+function draw(t) {
+  const out = 1 - easeIn(seg(t, T.fade, DURATION));
+  // Beat 1: the request types, then the brief rows arrive.
+  vis(E.s1, t < T.s2 + 0.25);
+  const leave1 = ease(seg(t, T.s2 - 0.05, T.s2 + 0.25));
+  E.c1.style.opacity = 1 - leave1; E.c1.style.transform = `translateY(${-60 * leave1}px)`;
+  pop(E.reqLbl, spring(t - 0.1, 14, 0.85), 30);
+  typed(E.req, REQ, t, T.req, T.cps);
+  if (t > T.req && t < T.req + REQ.length / T.cps + 0.5 && Math.floor(t * 3) % 2 === 0) E.req.insertAdjacentHTML("beforeend", '<i class="caret"></i>');
+  pop(E.briefLbl, spring(t - T.brief + 0.1, 14, 0.85), 30);
+  ["r0", "r1", "r2", "r3"].forEach((id, i) => pop(E[id], spring(t - (T.brief + i * T.gap), 14, 0.8), 40));
+
+  // Beat 2: the two accepted bottles.
+  vis(E.s2, t > T.s2 - 0.05 && t < T.s3 + 0.25);
+  const leave2 = ease(seg(t, T.s3 - 0.05, T.s3 + 0.25));
+  E.c2.style.opacity = 1 - leave2; E.c2.style.transform = `translateY(${-60 * leave2}px)`;
+  pop(E.h2, spring(t - T.s2, 14, 0.85), 50);
+  pop(E.b1, spring(t - (T.s2 + 0.15), 13, 0.8), 90);
+  pop(E.b2, spring(t - (T.s2 + 0.35), 13, 0.8), 90);
+  pop(E.bc1, spring(t - (T.s2 + 0.45), 14, 0.85), 20);
+  pop(E.bc2, spring(t - (T.s2 + 0.65), 14, 0.85), 20);
+
+  // Beat 3: the green before, the blue after.
+  vis(E.s3, t > T.s3 - 0.05 && t < T.s4 + 0.25);
+  const leave3 = ease(seg(t, T.s4 - 0.05, T.s4 + 0.25));
+  E.c3.style.opacity = 1 - leave3; E.c3.style.transform = `translateY(${-60 * leave3}px)`;
+  const outK = ease(seg(t, T.fix - 0.3, T.fix - 0.05)), fixK = ease(seg(t, T.fix, T.fix + 0.3));  // one headline leaves, then the next arrives
+  pop(E.h3a, spring(t - T.s3, 14, 0.85), 50);
+  E.h3a.style.opacity = clamp(spring(t - T.s3, 14, 0.85) * 1.5) * (1 - outK);
+  E.h3b.style.opacity = fixK; E.h3b.style.transform = `translateY(${lerp(30, 0, fixK)}px)`;
+  pop(E.u1, spring(t - (T.s3 + 0.15), 13, 0.8), 90);
+  grow(E.l1, spring(t - (T.s3 + 0.75), 12, 0.7));
+  pop(E.uc1, spring(t - (T.s3 + 0.9), 14, 0.85), 20);
+  const dim = ease(seg(t, T.fix, T.fix + 0.4));
+  E.u1.style.opacity = clamp(spring(t - (T.s3 + 0.15), 13, 0.8) * 1.5) * lerp(1, 0.55, dim);
+  pop(E.u2, spring(t - T.fix, 13, 0.8), 90);
+  grow(E.l2, spring(t - (T.fix + 0.55), 12, 0.7));
+  pop(E.uc2, spring(t - (T.fix + 0.7), 14, 0.85), 20);
+
+  // Beat 4: the crown kingdom, wiped from the upload to the approved image, then a push into the citizens.
+  vis(E.s4, t > T.s4 - 0.05 && t < T.s5 + 0.25);
+  const leave4 = ease(seg(t, T.s5 - 0.05, T.s5 + 0.25));
+  E.c4.style.opacity = 1 - leave4; E.c4.style.transform = `translateY(${-60 * leave4}px)`;
+  pop(E.h4, spring(t - T.s4, 14, 0.85), 50);
+  pop(E.kf, spring(t - (T.s4 + 0.15), 13, 0.8), 90);
+  const w = ease(seg(t, T.wipe, T.wipe + 1.1));
+  E.k1.style.clipPath = `inset(0 ${100 - w * 100}% 0 0)`;
+  E.kl.style.left = `${w * 100}%`; E.kl.style.opacity = w > 0 && w < 1 ? 1 : 0;
+  const v = view(t); aim(E.kin, 1200, 675, v); aim(E.kib, 384, 216, v);
+  // The caption names what is on screen: the upload, the approved image, then each tour stop.
+  const stop = STOPS.findIndex((st, i) => t >= T.tour + i * STEP - 0.15 && t < T.tour + (i + 1) * STEP - MOVE);
+  // The BEFORE inset shows the same spot in the upload; it sits on the side away from the subject and
+  // fades out while the camera moves, so it never covers what is being named.
+  if (stop >= 0) {
+    const at = T.tour + stop * STEP, leave = stop < STOPS.length - 1 ? at + STEP - MOVE : TOUR_END;
+    const ik = Math.min(ease(seg(t, at - 0.1, at + 0.15)), 1 - ease(seg(t, leave - 0.15, leave)));
+    const left = STOPS[stop][0] > 55;
+    E.ki.style.left = left ? "22px" : "auto"; E.ki.style.right = left ? "auto" : "22px";
+    E.ki.style.opacity = ik; E.ki.style.transform = `translateY(${lerp(20, 0, ik)}px)`;
+  } else E.ki.style.opacity = 0;
+  let cap = "", k = 1;
+  if (t < T.wipe + 0.9) { cap = '<span style="color:#6b655c">Before · the upload: repeated spires and walkers</span>'; k = spring(t - (T.s4 + 0.5), 14, 0.85); }
+  else if (stop >= 0) { const [, , , txt] = STOPS[stop]; const [name, rest] = txt.split(" · "); cap = `${name} <span style="color:#6b655c">· ${rest}</span> <span style="color:#c8371d">✓</span>`; k = ease(seg(t, T.tour + stop * STEP - 0.15, T.tour + stop * STEP + 0.1)); }
+  else if (t >= TOUR_END) { cap = 'After <span style="color:#6b655c">· same angle and journey, every island its own job</span>'; k = ease(seg(t, TOUR_END, TOUR_END + 0.3)); }
+  else if (t < T.tour - MOVE) { cap = 'After <span style="color:#6b655c">· approved</span>'; k = ease(seg(t, T.wipe + 0.9, T.wipe + 1.1)); }
+  else k = 0;
+  E.kc.innerHTML = cap; E.kc.style.opacity = clamp(k * 1.5);
+
+  // Beat 5: the gallery pieces in the repo.
+  vis(E.s5, t > T.s5 - 0.05);
+  E.c5.style.opacity = out;
+  pop(E.h5, spring(t - T.s5, 14, 0.85), 50);
+  ["g0", "g1", "g2", "g3"].forEach((id, i) => pop(E[id], spring(t - (T.s5 + 0.15 + i * 0.12), 13, 0.8), 90));
+  pop(E.g4, spring(t - (T.s5 + 0.8), 14, 0.85), 20);
+}
+
+async function sound(ctx) {
+  const m = mix(ctx, { levels: { vo: .6, sfx: .34, music: .48 } });
+  m.pad(0, 2.2, DURATION, PROGRESSION.slice(0, 3), { pluck: true });
+  await Promise.all([
+    m.sfx("pop", 0.12, 0.22, 0.9),
+    m.keys(T.req, REQ.length, T.cps, 0.12, 11),
+    ...[0, 1, 2, 3].map((i) => m.sfx("tick", T.brief + i * T.gap + 0.04, 0.22, 0.92 + i * 0.08)),
+    ...[T.s2, T.s3, T.fix, T.s4, T.s5].map((at) => m.sfx("whoosh", at - 0.12, 0.16, 1.05)),
+    m.sfx("tick", T.wipe, 0.24, 1), m.sfx("pop", T.wipe + 1.1, 0.26, 1.1),
+    ...STOPS.map((_, i) => m.sfx("click", T.tour + i * STEP - 0.12, 0.26, 0.8 + i * 0.05)),
+    ...[0, 1, 2, 3].map((i) => m.sfx("pop", T.s5 + 0.2 + i * 0.12, 0.22, 0.95 + i * 0.06)),
+    m.sfx("pop", T.s2 + 0.2, 0.23, 0.9), m.sfx("pop", T.s2 + 0.4, 0.23, 1.03),
+    m.sfx("click", T.s3 + 0.8, 0.33, 0.68),
+    m.sfx("pop", T.fix + 0.6, 0.28, 1.12),
+    m.sfx("impact", T.fix + 0.75, 0.3, 0.9),
+  ]);
+}
+
+film({ width: WIDTH, height: HEIGHT, duration: DURATION, draw, sound,
+  fonts: ["500 40px 'Hanken Grotesk'", "700 40px 'Hanken Grotesk'", "500 40px 'Google Sans Code'", "600 40px 'Google Sans Code'"] });
 </script>
 </body>
 </html>
