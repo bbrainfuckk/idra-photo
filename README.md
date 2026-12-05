@@ -206,3 +206,9 @@ npm test
 - [Build status](BUILD_STATUS.md)
 
 MIT licensed. See [LICENSE](LICENSE). Bundled open-source packages and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Try it on Glama
+
+[![bbrainfuckk/idra-photo MCP server](https://glama.ai/mcp/servers/bbrainfuckk/idra-photo/badges/score.svg)](https://glama.ai/mcp/servers/bbrainfuckk/idra-photo)
+
+On [Glama](https://glama.ai/mcp/servers/bbrainfuckk/idra-photo) you can browse the server's tools, check its quality score, and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before you install it.
