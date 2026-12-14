@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-14",
   "renderer": "idra-motion",
   "master": {
     "fps": 60,
@@ -28,13 +28,13 @@
       19.8,
       21.1
     ],
-    "notes": "Stills inspected at every beat: request and brief, the skincare pair, the rejected and accepted dashboards with loupes on the same spot, the crown kingdom wipe and each tour stop with its upload inset, and the gallery. Both files decode without errors. Technical checks do not constitute an independent designer benchmark."
+    "notes": "Stills inspected at every beat: request and brief, the skincare pair, the rejected and accepted dashboards with loupes on the same spot, the crown kingdom wipe and each tour stop with its upload inset, and the gallery. Both files decode without errors. Re-rendered on 2026-12-14 in ink only: the red accent is gone and the loupe on the rejected dashboard is dashed. Technical checks do not constitute an independent designer benchmark."
   },
   "files": [
     {
       "file": "idra-photo-master.mp4",
-      "bytes": 18992709,
-      "sha256": "62e2cc17a9697f0bbf95ebbb480f3078c9b51bc12255d91a0468a65be962098c",
+      "bytes": 18797675,
+      "sha256": "4e60826af64701acff5258af9ffb504224d30c290d1a4835b83ddfe0c4743866",
       "width": 1920,
       "height": 1080,
       "duration_seconds": 21.3,
@@ -48,8 +48,8 @@
     },
     {
       "file": "idra-photo-trailer.mp4",
-      "bytes": 5726939,
-      "sha256": "3ce95fa210ce8c77de4db90c597b0a8c5505f8f3f65ea5d52f5e0b19b8d8d66e",
+      "bytes": 5716508,
+      "sha256": "7e424d357496047a24a8f2500a6fdee0758e62c69d4b2cf9b304d2ca2e74927c",
       "width": 1920,
       "height": 1080,
       "duration_seconds": 21.3,
@@ -67,6 +67,6 @@
     "width": 1920,
     "height": 1080,
     "source_time_seconds": 10.4,
-    "sha256": "e29333d251c95520be4085ca640603f5419d368b0096658b9e121f110707690d"
+    "sha256": "2d18a3ec0e5dff96f411c41df09eb614ab70619c2dfdbe96520e510772a2c874"
   }
 }

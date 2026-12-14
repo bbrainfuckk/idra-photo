@@ -13,10 +13,10 @@
    0.30  "YOUR REQUEST", the one sentence types itself
    1.55  the brief it keeps appears as four ruled rows (palette, light, finish, change)
    2.75  "Same look. New angle."  the two accepted bottles spring in, captions
-   4.95  "Extra green? Rejected."  the first dashboard, a red loupe on the green arrow
+   4.95  "Extra green? Rejected."  the first dashboard, a dashed ink loupe on the green arrow
    6.45  "Corrected. Accepted."    the retry springs in, an ink loupe on the blue arrow
    8.40  "Same scene. Every detail its own."  the crown kingdom upload
-   9.20  a red line wipes it to the approved image
+   9.20  an ink line wipes it to the approved image
   10.70  camera tour of the approved image, one stop a second, each named under the frame, with the same
          spot in the upload as a BEFORE inset: citizens, belfry, observatory, cistern terraces, gabled archive,
          orchard bastion, beacon tower (the changes listed in docs/results/crown-kingdom/README.md)
@@ -42,19 +42,19 @@
   .row { position: absolute; left: 360px; width: 1200px; height: 92px; border-top: 2px solid #ddd5c6; display: flex; align-items: center; }
   .row b { font-family: "Google Sans Code", monospace; font-size: 28px; font-weight: 500; letter-spacing: .08em; color: #6b655c; width: 300px; }
   .row span { font-size: 46px; font-weight: 500; letter-spacing: -0.02em; }
-  .row.red span { color: #c8371d; }
   .img { position: absolute; background-size: cover; border: 2px solid #ddd5c6; border-radius: 14px; }
   .cap { font-family: "Google Sans Code", monospace; font-size: 30px; font-weight: 600; letter-spacing: .06em; }
-  .loupe { position: absolute; width: 340px; height: 340px; border-radius: 50%; background-repeat: no-repeat; border: 8px solid #c8371d; }
+  .loupe { position: absolute; width: 340px; height: 340px; border-radius: 50%; background-repeat: no-repeat; border: 8px solid #111111; }
+  #l1 { border-style: dashed; }
   .frame { position: absolute; overflow: hidden; border: 2px solid #ddd5c6; border-radius: 14px; background: #111; }
   .frame .in, .frame .k { position: absolute; inset: 0; }
   .frame .k { background-size: cover; background-position: center; }
-  .wipe { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #c8371d; }
+  .wipe { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #111111; }
   .inset { position: absolute; right: 22px; bottom: 22px; width: 384px; height: 216px; overflow: hidden; border: 4px solid #f7f3ea; border-radius: 10px; background: #111; }
   .inset .k { position: absolute; inset: 0; background-size: cover; background-position: center; transform-origin: 0 0; }
   .inset b { position: absolute; left: 10px; top: 10px; background: #f7f3ea; color: #111; font: 600 20px "Google Sans Code", monospace; letter-spacing: .08em; padding: 4px 8px; border-radius: 4px; }
   .tile { position: absolute; top: 330px; height: 380px; background-size: cover; border: 2px solid #ddd5c6; border-radius: 10px; }
-  .caret { display: inline-block; width: 5px; height: .9em; background: #c8371d; margin-left: 6px; vertical-align: -0.08em; }
+  .caret { display: inline-block; width: 5px; height: .9em; background: #111111; margin-left: 6px; vertical-align: -0.08em; }
 </style>
 </head>
 <body>
@@ -66,7 +66,7 @@
     <div class="row" id="r0" style="top:580px"><b>PALETTE</b><span>Cream and neutrals</span></div>
     <div class="row" id="r1" style="top:672px"><b>LIGHT</b><span>Soft, from the upper left</span></div>
     <div class="row" id="r2" style="top:764px"><b>FINISH</b><span>Matte, editorial</span></div>
-    <div class="row red" id="r3" style="top:856px"><b>CHANGE</b><span>The angle only</span></div>
+    <div class="row" id="r3" style="top:856px"><b>CHANGE</b><span>The angle only</span></div>
   </div></section>
 
   <section class="scene" id="s2"><div class="cam" id="c2">
@@ -74,22 +74,22 @@
     <div class="img" id="b1" style="left:340px;top:310px;width:600px;height:600px;background-image:url(../results/product/1.png)"></div>
     <div class="img" id="b2" style="left:980px;top:310px;width:600px;height:600px;background-image:url(../results/product/2.png)"></div>
     <div class="abs cap" id="bc1" style="left:340px;top:934px">01 · Front view</div>
-    <div class="abs cap" id="bc2" style="left:980px;top:934px">02 · New angle <span style="color:#c8371d">✓</span></div>
+    <div class="abs cap" id="bc2" style="left:980px;top:934px">02 · New angle <span style="color:#111111">✓</span></div>
   </div></section>
 
   <section class="scene" id="s3"><div class="cam" id="c3">
-    <div class="abs h" id="h3a" style="left:300px;top:170px">Extra green? <span style="color:#c8371d">Rejected.</span></div>
+    <div class="abs h" id="h3a" style="left:300px;top:170px">Extra green? <span style="color:#111111">Rejected.</span></div>
     <div class="abs h" id="h3b" style="left:300px;top:170px">Corrected. Accepted.</div>
     <div class="img" id="u1" style="left:300px;top:310px;width:640px;height:640px;background-image:url(../results/ui/rejected-1.png)"></div>
     <div class="img" id="u2" style="left:980px;top:310px;width:640px;height:640px;background-image:url(../results/ui/1.png)"></div>
     <div class="loupe" id="l1"></div>
     <div class="loupe" id="l2" style="border-color:#111"></div>
-    <div class="abs cap" id="uc1" style="left:300px;top:972px;color:#c8371d">✕ Rejected · extra green</div>
+    <div class="abs cap" id="uc1" style="left:300px;top:972px;color:#111111">✕ Rejected · extra green</div>
     <div class="abs cap" id="uc2" style="left:980px;top:972px">✓ Accepted · one blue accent</div>
   </div></section>
 
   <section class="scene" id="s4"><div class="cam" id="c4">
-    <div class="abs h" id="h4" style="left:360px;top:170px">Same scene. Every detail <span style="color:#c8371d">its own.</span></div>
+    <div class="abs h" id="h4" style="left:360px;top:170px">Same scene. Every detail <span style="color:#111111">its own.</span></div>
     <div class="frame" id="kf" style="left:360px;top:300px;width:1200px;height:675px"><div class="in" id="kin" style="transform-origin:0 0">
       <div class="k" style="background-image:url(../results/crown-kingdom/first-upload.jpg)"></div>
       <div class="k" id="k1" style="background-image:url(../results/crown-kingdom/final.png)"></div>
@@ -227,7 +227,7 @@ function draw(t) {
   } else E.ki.style.opacity = 0;
   let cap = "", k = 1;
   if (t < T.wipe + 0.9) { cap = '<span style="color:#6b655c">Before · the upload: repeated spires and walkers</span>'; k = spring(t - (T.s4 + 0.5), 14, 0.85); }
-  else if (stop >= 0) { const [, , , txt] = STOPS[stop]; const [name, rest] = txt.split(" · "); cap = `${name} <span style="color:#6b655c">· ${rest}</span> <span style="color:#c8371d">✓</span>`; k = ease(seg(t, T.tour + stop * STEP - 0.15, T.tour + stop * STEP + 0.1)); }
+  else if (stop >= 0) { const [, , , txt] = STOPS[stop]; const [name, rest] = txt.split(" · "); cap = `${name} <span style="color:#6b655c">· ${rest}</span> <span style="color:#111111">✓</span>`; k = ease(seg(t, T.tour + stop * STEP - 0.15, T.tour + stop * STEP + 0.1)); }
   else if (t >= TOUR_END) { cap = 'After <span style="color:#6b655c">· same angle and journey, every island its own job</span>'; k = ease(seg(t, TOUR_END, TOUR_END + 0.3)); }
   else if (t < T.tour - MOVE) { cap = 'After <span style="color:#6b655c">· approved</span>'; k = ease(seg(t, T.wipe + 0.9, T.wipe + 1.1)); }
   else k = 0;
